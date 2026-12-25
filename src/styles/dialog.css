@@ -1,0 +1,109 @@
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 24px;
+  width: min(400px, 100% - 32px);
+  max-height: calc(100% - 24px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px #000;
+  color-scheme: light;
+}
+dialog::backdrop {
+  background: #020a10b8;
+}
+dialog h2 {
+  font:
+    400 30px/1.15 'Kaushan Script',
+    cursive;
+  margin: 0 0 4px;
+  padding-right: 40px;
+}
+dialog p {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-top: 10px;
+}
+input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 13px;
+  font:
+    500 16px Figtree,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #dcb99c;
+  border-radius: 11px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.row > * {
+  flex: 1;
+}
+.row button,
+.btn {
+  font:
+    700 16px Figtree,
+    system-ui,
+    sans-serif;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid #b5391a;
+  background: none;
+  color: #a02f13;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.row .go {
+  background: #b5391a;
+  color: var(--paper);
+}
+.row .go:hover {
+  background: #94290d;
+}
+.row .second:hover,
+.btn:hover {
+  background: #ffe3c4;
+}
+#close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+#close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#out {
+  display: block;
+  min-height: 1.5em;
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}

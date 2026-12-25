@@ -1,0 +1,68 @@
+@media (min-aspect-ratio: 5/4) {
+  #cover {
+    left: clamp(24px, 7vw, 130px);
+    right: auto;
+    top: 44%;
+    translate: 0 -50%;
+    width: min(44vw, 680px);
+    padding: 0;
+    text-align: left;
+  }
+  #cover .big {
+    font-size: clamp(34px, min(6.4vw, 14vh), 100px);
+  }
+  #hold {
+    left: clamp(24px, 7vw, 130px);
+    translate: 0 0;
+    bottom: clamp(44px, 11vh, 110px);
+    grid-auto-flow: column;
+    align-items: center;
+    padding-left: 0;
+    text-align: left;
+  }
+  header {
+    padding-top: clamp(12px, 4vh, 44px);
+  }
+  h1 {
+    font-size: clamp(30px, min(5vw, 10vh), 76px);
+  }
+  header p {
+    max-width: none;
+  }
+}
+@media (max-aspect-ratio: 5/4) and (max-width: 900px) {
+  html:has(#nl-badge-frame) #dock {
+    bottom: 64px;
+  }
+}
+@media (max-height: 520px) {
+  #by-line {
+    left: auto;
+    right: 16px;
+    top: 4px;
+    bottom: auto;
+  }
+  #dock {
+    bottom: 6px;
+  }
+  #wish,
+  #hint {
+    display: none;
+  }
+  #ring {
+    width: 64px;
+    height: 64px;
+  }
+  header p {
+    margin-top: 2px;
+  }
+  #bar button {
+    min-height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

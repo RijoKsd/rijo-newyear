@@ -1,0 +1,8 @@
+@import '@fontsource/kaushan-script/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/700.css';
+@import './base.css';
+@import './header.css';
+@import './controls.css';
+@import './dialog.css';
+@import './responsive.css';

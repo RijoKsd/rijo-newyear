@@ -1,0 +1,84 @@
+#cover,
+header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: clamp(26px, 6vh, 64px) 22px 0;
+  text-align: center;
+  text-shadow: 0 2px 22px #020a10;
+  transition:
+    opacity 0.8s,
+    visibility 0.8s;
+}
+#cover p {
+  margin: 0;
+}
+#cfrom {
+  margin-top: 8px !important;
+  font-size: 19px;
+}
+header p {
+  margin: 8px auto 0;
+  max-width: 32ch;
+  text-wrap: balance;
+}
+#from {
+  font:
+    400 25px/1.2 'Kaushan Script',
+    cursive;
+}
+#when {
+  font-weight: 700;
+  color: var(--gold);
+}
+h1:focus {
+  outline: none;
+}
+body:not(.closed) #cover,
+body:not(.closed) #hold,
+.quiet header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.closed header,
+.closed #dock,
+.nodock #dock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    400 min(62vw, 58vh)/1 'Kaushan Script',
+    cursive;
+  color: var(--paper);
+  text-shadow:
+    0 0 70px var(--ember),
+    0 6px 40px #020a10;
+}
+#count.tick {
+  animation: tick 1s both;
+}
+@keyframes tick {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
