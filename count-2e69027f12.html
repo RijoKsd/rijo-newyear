@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My gift visitors</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#16225c;color:#fff3df;font:17px/1.5 system-ui,sans-serif;padding:32px 20px}
+main{max-width:440px;margin:auto}
+h1{font-size:26px;line-height:1.2;margin:0 0 20px}
+#people{font-size:88px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.lead{margin:4px 0 26px}
+table{width:100%;border-collapse:collapse;margin-bottom:26px}
+caption{text-align:left;font-weight:700;padding-bottom:6px}
+th,td{padding:10px 0;border-bottom:1px solid #fff3df40;font-weight:400;text-align:left}
+td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+button{font:700 17px system-ui,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:13px;background:#fff3df;color:#141c4a;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+p{margin:14px 0}
+label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+input{width:24px;height:24px;flex:none;accent-color:#141c4a}
+</style>
+</head>
+<body>
+<main>
+<h1>Who opened your New Year gift site</h1>
+<div id="people">…</div>
+<p class="lead">people visited (counted once per phone or computer)</p>
+<table><tbody>
+<tr><th scope="row">Opened the gift</th><td id="opened">…</td></tr>
+<tr><th scope="row">Came on a phone or tablet</th><td id="phones">…</td></tr>
+<tr><th scope="row">Total visits, with repeats</th><td id="visits">…</td></tr>
+</tbody></table>
+<table><caption>Visits each day</caption><tbody id="days"></tbody></table>
+<button id="again">Refresh</button>
+<p id="note" role="status"></p>
+<p><label><input type="checkbox" id="skip"> Do not count my visits on this device</label></p>
+<p>Keep this link to yourself.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const read = async k => {
+  const get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok && r.status !== 404) throw Error(r.status); return r; });
+  const r = await get('/spark-total/' + k + '?' + Math.random()).catch(() => get('https://abacus.jasoncameron.dev/get/yd1ff5160d73bd3af90/' + k));
+  if (r.status === 404) return 0; /* nobody yet */
+  return (await r.json()).value;
+};
+const days = [];
+for (let i = 0; i < 7; i++) {
+  const d = new Date(Date.now() + 198e5 - i * 864e5), key = 'day-' + d.toISOString().slice(0, 10);
+  if (i && key < 'day-2026-12-25') break;
+  const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+  th.scope = 'row'; td.id = key; td.textContent = '…';
+  th.textContent = i ? d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) : 'Today';
+  tr.append(th, td); $('days').append(tr); days.push(key);
+}
+async function load() {
+  $('again').disabled = true; 
+  const got = await Promise.allSettled(['people', 'opened', 'phones', 'visits', ...days].map(async k => { $(k).textContent = await read(k); }));
+  const bad = got.some(g => g.status === 'rejected');
+  $('note').textContent = bad ? 'Some numbers could not load. Wait a few seconds and press Refresh.' : 'Updated at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '. Updates by itself every 20 seconds.';
+  setTimeout(() => $('again').disabled = false, 4000);
+}
+$('again').onclick = load; load();
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('again').disabled) load(); });
+try { $('skip').checked = !!localStorage.getItem('skip-me'); } catch (e) {}
+$('skip').onchange = e => { try { e.target.checked ? localStorage.setItem('skip-me', 1) : localStorage.removeItem('skip-me'); } catch (x) {} };
+</script>
+</body>
+</html>
