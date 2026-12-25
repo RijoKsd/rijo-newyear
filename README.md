@@ -54,6 +54,6 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
 ## Change it
 
-The sender's name and the wishes are in `src/config.js` (`FROM` and `WISHES`). To update the live site, run `npm run build` and upload everything inside `dist/` on the Deploys page of the Netlify project.
+The sender's name and the wishes are in `src/config.js` (`FROM` and `WISHES`). Push to `main` and Netlify builds and updates the live site by itself, in about a minute.
 
 The count page's address is private. Keep this repository private, or remove `count-*.html` first.
