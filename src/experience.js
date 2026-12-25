@@ -1,0 +1,20 @@
+/* The 3D part, in the order it is built. It loads after the text, so the page shows something at once */
+import './scene/stage.js';
+import './scene/sky.js';
+import './scene/city.js';
+import './scene/water.js';
+import './scene/pier.js';
+import './fireworks/sparks.js';
+import './fireworks/shells.js';
+import './fireworks/launcher.js';
+import './fireworks/words.js';
+import './fireworks/pen.js';
+import './scene/lanterns.js';
+import './render/pipeline.js';
+import './scene/camera.js';
+import './render/resize.js';
+import './show/launch.js';
+import './show/finale.js';
+import './ui/buttons.js';
+import './ui/fingers.js';
+import './loop.js';
