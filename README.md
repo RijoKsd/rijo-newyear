@@ -32,7 +32,7 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer.
 ## Folders
 
     index.html          the page
-    count-*.html        the private count page
+    count-*.html        the visitor count page
     public/             files copied as they are: share picture, Netlify rules
     src/
       main.js           starts here: words first, then the 3D
@@ -55,5 +55,3 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer.
 ## Change it
 
 The sender's name and the wishes are in `src/config.js` (`FROM` and `WISHES`). Push to `main` and Netlify builds and updates the live site by itself, in about a minute.
-
-The count page's address is private. Keep this repository private, or remove `count-*.html` first.
