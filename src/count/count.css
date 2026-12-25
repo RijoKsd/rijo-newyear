@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #04121c;
+  color: #fff4e0;
+  font:
+    17px/1.5 system-ui,
+    sans-serif;
+  padding: 32px 20px;
+}
+main {
+  max-width: 440px;
+  margin: auto;
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+#people {
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.lead {
+  margin: 4px 0 26px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 26px;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+th,
+td {
+  padding: 10px 0;
+  border-bottom: 1px solid #fff4e040;
+  font-weight: 400;
+  text-align: left;
+}
+td {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font:
+    700 17px system-ui,
+    sans-serif;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 13px;
+  background: #fff4e0;
+  color: #04121c;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+}
+p {
+  margin: 14px 0;
+}
+label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: #04121c;
+}
